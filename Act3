@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort Array</title>
+</head>
+
+<body>
+
+    <h1>Sort the Entered Array</h1>
+
+
+    <input type="text" id="numbers">
+
+    <button onclick="sortArray()">Sort</button>
+
+    <h2>Original Array</h2>
+    <p id="original"></p>
+
+
+    <h2>Sorted Array</h2>
+    <p id="sorted"></p>
+
+ 
+
+
+    <script>
+
+        function sortArray() {
+
+           
+            let input = document.getElementById("numbers").value;
+
+            
+            let numbers = input.split(",").map(Number);
+
+        
+            document.getElementById("original").innerHTML =
+                numbers.join(", ");
+
+          
+
+         
+            for (let i = 0; i < numbers.length - 1; i++) {
+
+                for (let j = 0; j < numbers.length - 1 - i; j++) {
+
+                    if (numbers[j] > numbers[j + 1]) {
+
+                       
+                        let temp = numbers[j];
+                        numbers[j] = numbers[j + 1];
+                        numbers[j + 1] = temp;
+                    }
+                }
+            }
+
+
+           
+            document.getElementById("sorted").innerHTML =
+                numbers.join(", ");
+
+
+                }
+
+    </script>
+
+</body>
+</html>
